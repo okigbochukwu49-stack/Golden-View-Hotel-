@@ -1,0 +1,223 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden View Hotel & Restaurant - Warri</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#fff8f0;color:#222}
+  header{background:#1a1a1a;color:white;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;flex-wrap:wrap}
+  header h1{font-size:20px;color:#f5a623;white-space:nowrap;line-height:1.1}
+  header h1 span{color:white;font-size:12px;display:block;white-space:nowrap}
+  nav{display:flex;gap:12px;flex-wrap:wrap}
+  nav a{color:white;text-decoration:none;font-weight:bold;font-size:13px}
+  nav a:hover{color:#f5a623}
+  /* HERO - FIXED: dark background so it looks good even if image fails */
+  .hero{
+    background-color:#2a1a00;
+    background-image:linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1517840901100-8179e982acb7?w=1000&q=80');
+    background-size:cover;
+    background-position:center;
+    min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;padding:20px
+  }
+  .hero h2{font-size:32px;background:rgba(0,0,0,0.6);padding:12px 18px;border-radius:10px;line-height:1.3}
+  .hero p{margin:15px 0;background:rgba(0,0,0,0.5);padding:10px 15px;border-radius:8px;font-size:16px}
+  .btn{background:#f5a623;color:black;padding:12px 25px;border:none;border-radius:25px;font-weight:bold;cursor:pointer;text-decoration:none;font-size:16px}
+  .btn:hover{background:#ffbd45}
+  section{padding:40px 20px;max-width:1100px;margin:auto}
+  h2.title{text-align:center;font-size:28px;margin-bottom:20px}
+  h2.title span{color:#f5a623}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+  .card img{width:100%;height:180px;object-fit:cover;background:#ddd}
+  .card-body{padding:15px}
+  .card-body h3{margin-bottom:8px}
+  .price{color:#e67e22;font-weight:bold;font-size:18px;margin:8px 0}
+  .card-body button{background:#1a1a1a;color:white;padding:9px 15px;border:none;border-radius:20px;cursor:pointer;width:100%}
+  .card-body button:hover{background:#f5a623;color:black}
+  .filter{text-align:center;margin-bottom:20px}
+  .filter button{padding:8px 18px;margin:5px;border:1px solid #ddd;background:white;border-radius:20px;cursor:pointer}
+  .filter button.active{background:#1a1a1a;color:white}
+  .menu-item{display:flex;justify-content:space-between;background:white;padding:15px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);margin-bottom:12px}
+  .booking{background:#1a1a1a;color:white;border-radius:15px;padding:30px}
+  .booking input,.booking select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none}
+  .booking label{font-size:14px}
+  .booking .row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  footer{background:#111;color:#ccc;text-align:center;padding:25px}
+  footer a{color:#f5a623;text-decoration:none}
+  @media(max-width:600px){
+    .booking .row{grid-template-columns:1fr}
+    .hero h2{font-size:26px}
+    header{flex-direction:column;align-items:flex-start;gap:8px}
+    nav{width:100%;justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>GOLDEN VIEW <span>Hotel & Restaurant - Warri</span></h1>
+  <nav>
+    <a href="#rooms">Rooms</a>
+    <a href="#restaurant">Restaurant</a>
+    <a href="#booking">Book Now</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h2>Welcome to Golden View Hotel</h2>
+  <p>Best Comfort, Best Food, Best Price in Warri - Effurun</p>
+  <a href="#booking" class="btn">Book A Room Now</a>
+</div>
+
+<section id="rooms">
+  <h2 class="title">Our <span>Rooms</span></h2>
+  <div class="grid" id="roomGrid"></div>
+</section>
+
+<section id="restaurant">
+  <h2 class="title">Our <span>Restaurant Menu</span></h2>
+  <div class="filter">
+    <button class="active" onclick="filterMenu('all', this)">All</button>
+    <button onclick="filterMenu('local', this)">Local Dishes</button>
+    <button onclick="filterMenu('continental', this)">Continental</button>
+    <button onclick="filterMenu('drinks', this)">Drinks</button>
+  </div>
+  <div id="menuList"></div>
+</section>
+
+<section id="booking">
+  <div class="booking">
+    <h2 style="text-align:center;margin-bottom:10px;">Book Your Room / Table</h2>
+    <p style="text-align:center;color:#ccc;margin-bottom:20px;" id="bookingInfo">Fill the form - we will confirm on WhatsApp</p>
+    <label>Your Name</label>
+    <input type="text" id="name" placeholder="e.g. Jude Okoro">
+    <div class="row">
+      <div>
+        <label>Check-In Date</label>
+        <input type="date" id="checkin">
+      </div>
+      <div>
+        <label>Check-Out Date</label>
+        <input type="date" id="checkout">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Room Type</label>
+        <select id="roomType">
+          <option>Standard Room - ₦25,000 / night</option>
+          <option>Deluxe Room - ₦40,000 / night</option>
+          <option>Executive Suite - ₦65,000 / night</option>
+          <option>Restaurant Table Only</option>
+        </select>
+      </div>
+      <div>
+        <label>Number of Guests</label>
+        <select id="guests">
+          <option>1 Guest</option>
+          <option>2 Guests</option>
+          <option>3 Guests</option>
+          <option>4+ Guests</option>
+        </select>
+      </div>
+    </div>
+    <label>Phone / WhatsApp Number</label>
+    <input type="tel" id="phone" placeholder="e.g. 0816 064 9935">
+    <button class="btn" style="width:100%;margin-top:15px;" onclick="bookNow()">Confirm Booking on WhatsApp</button>
+    <p id="result" style="text-align:center;margin-top:15px;font-weight:bold;"></p>
+  </div>
+</section>
+
+<footer>
+  <p><b>Golden View Hotel & Restaurant</b> | Effurun, Warri, Delta State</p>
+  <p>Call: 0816 064 9935 | WhatsApp: <a href="https://wa.me/2348160649935">Chat Now</a></p>
+  <p style="margin-top:10px;font-size:12px;">Built by Jude - Frontend Developer</p>
+</footer>
+
+<script>
+  const rooms = [
+    {name:"Standard Room", price:35000, img:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80", desc:"1 Bed, AC, Free WiFi, DSTV, 24hrs Light"},
+    {name:"Deluxe Room", price:50000, img:"https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80", desc:"King Bed, AC, Fridge, WiFi, Hot Water, Breakfast"},
+    {name:"Executive Suite", price:75000, img:"https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80", desc:"Living Room, 2 Beds, Kitchen, Jacuzzi, VIP Treatment"}
+  ];
+
+  const roomGrid = document.getElementById('roomGrid');
+  rooms.forEach(room => {
+    roomGrid.innerHTML += `
+      <div class="card">
+        <img src="${room.img}">
+        <div class="card-body">
+          <h3>${room.name}</h3>
+          <p style="font-size:14px;color:#555">${room.desc}</p>
+          <div class="price">₦${room.price.toLocaleString()} / night</div>
+          <button onclick="selectRoom('${room.name}')">Book This Room</button>
+        </div>
+      </div>
+    `;
+  });
+
+  const menu = [
+    {name:"Banga Soup & Starch", price:"₦4,500", cat:"local", desc:"Delta special, fresh catfish"},
+    {name:"Owo Soup & Starch", price:"₦4,000", cat:"local", desc:"Urhobo special"},
+    {name:"Pepper Soup (Catfish)", price:"₦5,000", cat:"local", desc:"Hot & spicy"},
+    {name:"Fried Rice & Chicken", price:"₦5,500", cat:"continental", desc:"With salad & plantain"},
+    {name:"Jollof Rice & Turkey", price:"₦5,000", cat:"continental", desc:"Party jollof style"},
+    {name:"Grilled Chicken & Chips", price:"₦7,500", cat:"continental", desc:"With ketchup & drink"},
+    {name:"Chapman", price:"₦3,000", cat:"drinks", desc:"Nigerian Chapman"},
+    {name:"Fresh Orange Juice", price:"₦2,500", cat:"drinks", desc:"No sugar, fresh"},
+  ];
+
+  function showMenu(filter = 'all'){
+    const list = document.getElementById('menuList');
+    list.innerHTML = "";
+    menu.filter(item => filter === 'all' || item.cat === filter).forEach(item => {
+      list.innerHTML += `
+        <div class="menu-item">
+          <div><b>${item.name}</b><br><span style="font-size:13px;color:#777">${item.desc}</span></div>
+          <div><b style="color:#e67e22">${item.price}</b><br><button onclick="orderFood('${item.name}')" style="background:#f5a623;border:none;padding:5px 12px;border-radius:15px;cursor:pointer;margin-top:5px;">Order</button></div>
+        </div>
+      `;
+    });
+  }
+  showMenu();
+
+  function filterMenu(cat, btn){
+    document.querySelectorAll('.filter button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    showMenu(cat);
+  }
+
+  function selectRoom(roomName){
+    document.getElementById('roomType').value = roomName + (roomName.includes('Standard') ? " - ₦25,000 / night" : roomName.includes('Deluxe') ? " - ₦40,000 / night" : " - ₦65,000 / night");
+    document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+    document.getElementById('bookingInfo').innerHTML = "You selected: <b style='color:#f5a623'>" + roomName + "</b> - Complete the form below";
+  }
+
+  function orderFood(foodName){
+    alert("You ordered: " + foodName + "\nWe will confirm on WhatsApp. Thank you!");
+  }
+
+  function bookNow(){
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const room = document.getElementById('roomType').value;
+    const checkin = document.getElementById('checkin').value;
+    const checkout = document.getElementById('checkout').value;
+
+    if(!name || !phone || !checkin){
+      document.getElementById('result').innerHTML = "Please fill Name, Phone and Check-In Date";
+      document.getElementById('result').style.color = "#ff6b6b";
+      return;
+    }
+
+    const message = `Hello Golden View Hotel! My name is ${name}. I want to book ${room} from ${checkin} to ${checkout}. My number is ${phone}. Please confirm.`;
+    document.getElementById('result').innerHTML = "Booking Ready! Opening WhatsApp...";
+    document.getElementById('result').style.color = "#2ecc71";
+    window.open(`https://wa.me/2348160649935?text=${encodeURIComponent(message)}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
