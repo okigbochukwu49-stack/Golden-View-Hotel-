@@ -1,13 +1,23 @@
-# Golden View Hotel Website
+# 🏨 Golden View Hotel - Hotel Booking Website
 
-A complete hotel website with rooms, booking form, gallery and contact. Designed for a real business to show its rooms and take bookings.
+A complete, modern hotel website built for a real business to show its rooms and take bookings.
 
-Built with: HTML, CSS, JavaScript
-
-Features:
-- Rooms section
-- Booking form
-- Gallery
+## ✨ Features
+- Rooms section with prices & details
+- Booking form for customers
+- Photo Gallery
 - Contact section
+- Fully responsive - works on phone, tablet & desktop
 
-Live Demo: https://okigbochukwu49-stack.github.io/golden-view-hotel/
+## 🛠️ Built With
+- HTML
+- CSS
+- JavaScript
+
+## 🔗 Live Demo
+👉 https://okigbochukwu49-stack.github.io/golden-view-hotel/
+
+## 👨‍💻 Developer
+**Okigbo Jude Chukwuemeka**
+Frontend Developer | Warri, Nigeria
+📧 okigbochukwu49@gmail.com
