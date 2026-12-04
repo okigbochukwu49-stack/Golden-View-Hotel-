@@ -15,7 +15,7 @@ A complete, modern hotel website built for a real business to show its rooms and
 - JavaScript
 
 ## 🔗 Live Demo
-👉 https://okigbochukwu49-stack.github.io/golden-view-hotel/
+👉 https://okigbochukwu49-stack.github.io/Golden-View-Hotel/
 
 ## 👨‍💻 Developer
 **Okigbo Jude Chukwuemeka**
